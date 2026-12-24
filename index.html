@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지금기록</title>
+<meta name="description" content="행동만 누르면 시간이 남는 개인용 시간기록">
+<meta name="theme-color" content="#f3f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101513" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="지금기록">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://o2-watch.tailf25329.ts.net:8443; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="nowlog-api" content="https://o2-watch.tailf25329.ts.net:8443">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="offline" class="offline" role="alert" hidden>연결이 끊겼어요. 기록 탭에서는 계속 누를 수 있어요.</p>
+
+<form id="login" class="login" hidden>
+  <h1>지금기록</h1>
+  <p id="setup-note" class="sub" hidden>폰과 맥북에서 함께 쓸 비밀번호를 정해 주세요. 12자 이상, 다른 곳에서 안 쓰는 것으로요.</p>
+  <label for="pw" id="pw-label">비밀번호</label>
+  <input id="pw" type="password" autocomplete="current-password" required>
+  <div id="again" hidden><label for="pw2">한 번 더</label><input id="pw2" type="password" autocomplete="new-password"></div>
+  <p class="error" id="login-error" role="alert"></p>
+  <button class="solid">로그인</button>
+</form>
+
+<div id="app" class="app" data-tab="now" hidden>
+  <main id="now" class="now" aria-label="기록"></main>
+  <section id="page" class="page" aria-live="off"></section>
+  <nav id="nav" class="nav" aria-label="메뉴">
+    <button data-tab="now">기록</button>
+    <button data-tab="day">일과</button>
+    <button data-tab="cal">캘린더</button>
+    <button data-tab="money">금액</button>
+    <button data-tab="set">설정</button>
+  </nav>
+</div>
+
+<dialog id="sheet" class="sheet"></dialog>
+<p id="toast" class="toast" role="status"></p>
+<script src="app.js"></script>
+</body>
+</html>
