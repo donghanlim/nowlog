@@ -1,5 +1,5 @@
 // 연결이 끊겨도 화면이 열리도록 화면 파일만 보관합니다. 기록(/api/)은 여기서 다루지 않습니다.
-const CACHE = "nowlog-1.4";
+const CACHE = "nowlog-1.4.1";
 const SHELL = ["./", "app.js", "style.css", "manifest.webmanifest", "icon-180.png", "icon-192.png"].map(p => new URL(p, self.registration.scope).pathname);
 
 self.addEventListener("install", ev => ev.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));

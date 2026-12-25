@@ -59,7 +59,7 @@ const pass = () => API && keep.get("token", "") ? { Authorization: "Bearer " + k
 let offline = false;
 function setOffline(v) {
   if (offline === v) return;
-  offline = v; $("#offline").hidden = !v;
+  offline = v; $("#offline").hidden = !v || !base;
   if (S && !sheet.open && !$("#app").hidden) render();
 }
 
@@ -155,7 +155,7 @@ function useSaved() {
   if (!base) {
     const c = keep.get("base", null);
     if (!c) return false;
-    skew = c.skew; base = { S: c.S, today: c.today, rows: c.today, range: null };
+    skew = c.skew; base = { S: c.S, today: c.today, rows: c.today, range: null }; $("#offline").hidden = !offline;
   }
   setDates(base.S.week_start);
   const [from, to] = range(), today = dayStart(now());
@@ -703,6 +703,7 @@ document.addEventListener("click", async ev => {
     await run(() => send("POST", "/api/actions/order", { ids }));
   }
   else if (d.save) saveFile(d.save);
+  else if ("retry" in d) start();
   else if ("restore" in d) restore();
   else if ("logout" in d) {
     if (waiting() || failed().length) return toast("아직 저장하지 못한 기록이 있어요. 기록 탭에서 먼저 확인해 주세요.");
@@ -750,4 +751,10 @@ addEventListener("focus", refresh);
 addEventListener("online", refresh);
 wide.addEventListener("change", () => S && render());
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-load(true).then(() => wide.matches && S && toTime()).catch(e => { if (!S && $("#login").hidden) toast(e.message); });
+/** 첫 화면을 엽니다. 서버에 닿지 못하면 빈 화면 대신 이유와 '다시 시도'를 보여줍니다 */
+async function start() {
+  $("#gate-help").hidden = true; $("#gate-text").textContent = "여는 중이에요.";
+  try { await load(true); if (wide.matches && S) toTime(); }
+  catch (e) { $("#gate-text").textContent = e.offline ? "연결하지 못했어요." : e.message; $("#gate-help").hidden = false; }
+}
+start();
